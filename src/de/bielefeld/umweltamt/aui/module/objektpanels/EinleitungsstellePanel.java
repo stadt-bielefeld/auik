@@ -64,7 +64,7 @@ import de.bielefeld.umweltamt.aui.module.common.ObjektChooser;
 import de.bielefeld.umweltamt.aui.module.common.tablemodels.ObjektVerknuepfungModel;
 import de.bielefeld.umweltamt.aui.utils.AuikLogger;
 import de.bielefeld.umweltamt.aui.utils.ComponentFactory;
-import de.bielefeld.umweltamt.aui.utils.DoubleField;
+import de.bielefeld.umweltamt.aui.utils.IntegerField;
 import de.bielefeld.umweltamt.aui.utils.LimitedTextArea;
 import de.bielefeld.umweltamt.aui.utils.LimitedTextField;
 import de.bielefeld.umweltamt.aui.utils.MyKeySelectionManager;
@@ -139,8 +139,6 @@ public class EinleitungsstellePanel extends ObjectPanel {
 		this.name = "Einleitungsstelle";
 		this.hauptModul = hauptModul;
 
-		e32Feld = new DoubleField(1);
-		n32Feld = new DoubleField(1);
 
 		FormLayout layout = new FormLayout("r:80dlu, 5dlu, 80dlu, 5dlu, 15dlu, 5dlu, 100dlu", // Spalten
 				"");
@@ -160,11 +158,11 @@ public class EinleitungsstellePanel extends ObjectPanel {
 
 		builder.nextLine();
 		builder.append(erstellDatLb, getErstellDatDatum());
-		builder.append("e32", e32Feld);
+		builder.append("e32", getE32Feld());
 
 		builder.nextLine();
 		builder.append(stillDatLb, getStillgelegtAmDatum());
-		builder.append("n32", n32Feld);
+		builder.append("n32", getN32Feld());
 
 		builder.nextLine();
 		builder.appendSeparator("Details");
@@ -220,6 +218,7 @@ public class EinleitungsstellePanel extends ObjectPanel {
 		});
 		addChangeListeners(getErstellDatDatum(), getBezeichnungFeld(),
 			getStillgelegtAmDatum(), getAbwAgEinlFeld(),
+			getE32Feld(), getN32Feld(),
 			getAbgaberelEinlBox(), getKanalArtOptBox(), getKlaeranlageBox(),
 			getEinleitungsartBox(), getBemerkungenArea());
 	};
@@ -333,7 +332,6 @@ public class EinleitungsstellePanel extends ObjectPanel {
 				this.einleitungsartBox.setSelectedIndex(11);
 			}
 
-
 			if (this.einleitungsstelle.getKanalArtOpt() != null) {
 				getKanalArtOptBox().setSelectedIndex(this.einleitungsstelle.getKanalArtOpt());
 			} else {
@@ -344,6 +342,12 @@ public class EinleitungsstellePanel extends ObjectPanel {
 				getKlaeranlageBox().setModel(new DefaultComboBoxModel<Klaeranlage>(this.klaeranlagen));
 			} else {
 				getKlaeranlageBox().setSelectedIndex(-1);
+			}
+			if (einleitungsstelle.getE32() != null) {
+				getE32Feld().setText(einleitungsstelle.getE32().toString());
+			}
+			if (einleitungsstelle.getN32() != null) {
+				getN32Feld().setText(einleitungsstelle.getN32().toString());
 			}
 
 			if (this.referenz != null) {
@@ -371,6 +375,8 @@ public class EinleitungsstellePanel extends ObjectPanel {
 		getKlaeranlageBox().setSelectedIndex(-1);
 		getEinleitungsartBox().setSelectedIndex(-1);
 		getBemerkungenArea().setText(null);
+		getN32Feld().setText(null);
+		getE32Feld().setText(null);
 	}
 
 	/**
@@ -389,6 +395,8 @@ public class EinleitungsstellePanel extends ObjectPanel {
 		getKlaeranlageBox().setEnabled(enabled);
 		getEinleitungsartBox().setEnabled(enabled);
 		getBemerkungenArea().setEnabled(enabled);
+		getN32Feld().setEnabled(enabled);
+		getE32Feld().setEnabled(enabled);
 
 	}
 
@@ -485,6 +493,12 @@ public class EinleitungsstellePanel extends ObjectPanel {
 		} else if (this.einleitungsartBox.getSelectedIndex() == 11) {
 			this.einleitungsstelle.setTypSonstigeTog(true);
 		}
+
+		Integer e32 = ((IntegerField) this.e32Feld).getIntValue();
+        	this.einleitungsstelle.setE32(e32);
+
+		Integer n32 = ((IntegerField) this.n32Feld).getIntValue();
+    		this.einleitungsstelle.setN32(n32);
 
 		Integer kanalArtOpt = this.kanalArtOptBox.getSelectedIndex();
 		this.einleitungsstelle.setKanalArtOpt(kanalArtOpt);
@@ -666,6 +680,20 @@ public class EinleitungsstellePanel extends ObjectPanel {
 
 		}
 		return this.klaeranlageBox;
+	}
+
+	private JFormattedTextField getE32Feld() {
+		if (this.e32Feld == null) {
+			this.e32Feld = new IntegerField();
+		}
+		return e32Feld;
+	}
+
+	private JFormattedTextField getN32Feld() {
+		if (this.n32Feld == null) {
+			this.n32Feld = new IntegerField();
+		}
+		return n32Feld;
 	}
 
 	/**

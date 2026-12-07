@@ -23,13 +23,6 @@
 
 package de.bielefeld.umweltamt.aui.mappings.elka;
 
-import de.bielefeld.umweltamt.aui.mappings.DatabaseAccess;
-import de.bielefeld.umweltamt.aui.mappings.DatabaseClassToString;
-import de.bielefeld.umweltamt.aui.mappings.DatabaseQuery;
-import de.bielefeld.umweltamt.aui.mappings.DatabaseSerialVersionUID;
-import de.bielefeld.umweltamt.aui.mappings.basis.Objekt;
-import de.bielefeld.umweltamt.aui.mappings.oberflgw.Versickerungsanlage;
-import de.bielefeld.umweltamt.aui.utils.AuikLogger;
 import java.util.Date;
 import java.util.HashSet;
 import java.util.List;
@@ -39,6 +32,14 @@ import org.hibernate.criterion.DetachedCriteria;
 import org.hibernate.criterion.Restrictions;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
+
+import de.bielefeld.umweltamt.aui.mappings.DatabaseAccess;
+import de.bielefeld.umweltamt.aui.mappings.DatabaseClassToString;
+import de.bielefeld.umweltamt.aui.mappings.DatabaseQuery;
+import de.bielefeld.umweltamt.aui.mappings.DatabaseSerialVersionUID;
+import de.bielefeld.umweltamt.aui.mappings.basis.Objekt;
+import de.bielefeld.umweltamt.aui.mappings.oberflgw.Versickerungsanlage;
+import de.bielefeld.umweltamt.aui.utils.AuikLogger;
 
 /**
  * A class that represents a row in the Einleitungsstelle database table.<br>
@@ -87,6 +88,8 @@ public class Einleitungsstelle  implements java.io.Serializable {
     private boolean typKommKaTog;
     private boolean typAusseroertlicheStrasseneinleitungTog;
     private boolean typSonstigeTog;
+    private Integer e32;
+    private Integer n32;
 
     private String gewaesser3Id;
     private String ofwkNrwId;
@@ -716,6 +719,22 @@ public class Einleitungsstelle  implements java.io.Serializable {
 	public void setHq1(Double hq1) {
 		this.hq1 = hq1;
 	}
+
+    public Integer getE32() {
+        return this.e32;
+    }
+
+    public void setE32(Integer e32) {
+        this.e32 = e32;
+    }
+
+    public Integer getN32() {
+        return this.n32;
+    }
+
+    public void setN32(Integer n32) {
+        this.n32 = n32;
+    }
 
 
 

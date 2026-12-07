@@ -179,10 +179,12 @@
         <property name="bemerkungGewDaten" type="java.lang.String">
             <column name="bemerkung_gew_daten" length="1000" />
         </property>
-       
-        
-        
-        
+        <property name="e32" type="java.lang.Integer">
+            <column name="e32" />
+        </property>
+        <property name="n32" type="java.lang.Integer">
+            <column name="n32" />
+        </property>
         
         <set name="versickerungsanlages" table="versickerungsanlage" schema="oberflgw" inverse="true" lazy="false" fetch="select">
             <key>
