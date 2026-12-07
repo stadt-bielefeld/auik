@@ -90,14 +90,14 @@ import de.bielefeld.umweltamt.aui.GUIManager;
 import de.bielefeld.umweltamt.aui.HauptFrame;
 import de.bielefeld.umweltamt.aui.SettingsManager;
 import de.bielefeld.umweltamt.aui.mappings.DatabaseQuery;
+import de.bielefeld.umweltamt.aui.mappings.awsv.Standortgghwsg;
+import de.bielefeld.umweltamt.aui.mappings.awsv.Wassereinzugsgebiet;
 import de.bielefeld.umweltamt.aui.mappings.basis.Adresse;
 import de.bielefeld.umweltamt.aui.mappings.basis.Gemarkung;
 import de.bielefeld.umweltamt.aui.mappings.basis.Inhaber;
 import de.bielefeld.umweltamt.aui.mappings.basis.Standort;
 import de.bielefeld.umweltamt.aui.mappings.basis.TabStreets;
 import de.bielefeld.umweltamt.aui.mappings.basis.Wirtschaftszweig;
-import de.bielefeld.umweltamt.aui.mappings.awsv.Standortgghwsg;
-import de.bielefeld.umweltamt.aui.mappings.awsv.Wassereinzugsgebiet;
 import de.bielefeld.umweltamt.aui.module.common.editors.StandortEditor;
 import de.bielefeld.umweltamt.aui.module.common.tablemodels.BasisStdModel;
 import de.bielefeld.umweltamt.aui.module.common.tablemodels.BasisTabStreetsModel;
@@ -1240,16 +1240,16 @@ public class BasisAdresseNeu extends AbstractModul {
 						HauptFrame.SUCCESS_COLOR);
 
 				// Wenn wir vom Objekt anlegen kommen,
-				if (manager.getSettingsManager().getBoolSetting("auik.imc.return_to_objekt")) {
+				if (manager.getSettingsManager().getBoolSetting("auik.imc.return_to_objekt_betreiber")) {
 					manager.getSettingsManager().setSetting("auik.imc.use_betreiber",
 							standort.getInhaber().getId().intValue(), false);
-					manager.getSettingsManager().removeSetting("auik.imc.return_to_objekt");
+					manager.getSettingsManager().removeSetting("auik.imc.return_to_objekt_betreiber");
 					// ... kehren wir direkt dorthin zurück:
 					manager.switchModul("m_objekt_bearbeiten");
-				} else if (manager.getSettingsManager().getBoolSetting("auik.imc.return_to_objekt")) {
+				} else if (manager.getSettingsManager().getBoolSetting("auik.imc.return_to_objekt_standort")) {
 					manager.getSettingsManager().setSetting("auik.imc.use_standort", standort.getId().intValue(),
 							false);
-					manager.getSettingsManager().removeSetting("auik.imc.return_to_objekt");
+					manager.getSettingsManager().removeSetting("auik.imc.return_to_objekt_standort");
 					// ... kehren wir direkt dorthin zurück:
 					manager.switchModul("m_objekt_bearbeiten");
 				} else {
@@ -1263,14 +1263,14 @@ public class BasisAdresseNeu extends AbstractModul {
 						HauptFrame.SUCCESS_COLOR);
 
 				// Wenn wir vom Objekt anlegen kommen,
-				if (manager.getSettingsManager().getBoolSetting("auik.imc.return_to_objekt")) {
+				if (manager.getSettingsManager().getBoolSetting("auik.imc.return_to_objekt_betreiber")) {
 					manager.getSettingsManager().setSetting("auik.imc.use_betreiber", inh.getId().intValue(), false);
-					manager.getSettingsManager().removeSetting("auik.imc.return_to_objekt");
+					manager.getSettingsManager().removeSetting("auik.imc.return_to_objekt_betreiber");
 					// ... kehren wir direkt dorthin zurück:
 					manager.switchModul("m_objekt_bearbeiten");
-				} else if (manager.getSettingsManager().getBoolSetting("auik.imc.return_to_objekt")) {
+				} else if (manager.getSettingsManager().getBoolSetting("auik.imc.return_to_objekt_standort")) {
 					manager.getSettingsManager().setSetting("auik.imc.use_standort", standort.getId().intValue(), false);
-					manager.getSettingsManager().removeSetting("auik.imc.return_to_objekt");
+					manager.getSettingsManager().removeSetting("auik.imc.return_to_objekt_standort");
 					// ... kehren wir direkt dorthin zurück:
 					manager.switchModul("m_objekt_bearbeiten");
 				} else {
