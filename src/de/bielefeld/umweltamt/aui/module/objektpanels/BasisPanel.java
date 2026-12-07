@@ -609,7 +609,7 @@ public class BasisPanel extends ObjectPanel {
             getBeschreibungsArea().setEnabled(enabled);
         }
         else
-            log.debug("Objekt oder Sachbearbeiter null" + this.hauptModul.getObjekt() + ", Sachbearbeiter: " + this.hauptModul.getObjekt().getSachbearbeiter());
+            log.debug("Objekt oder Sachbearbeiter null - Obejkt:" + this.hauptModul.getObjekt() + ", Sachbearbeiter: " + this.hauptModul.getObjekt().getSachbearbeiter());
     }
 
     @Override
@@ -1056,7 +1056,7 @@ public class BasisPanel extends ObjectPanel {
                             BasisPanel.this.hauptModul.setNew(false);
                         } else {
                             BasisPanel.this.hauptModul.getFrame().changeStatus(
-                                "Konnte Objekt nicht",
+                                "Konnte Objekt nicht speichern!",
                                 HauptFrame.ERROR_COLOR);
                         }
 

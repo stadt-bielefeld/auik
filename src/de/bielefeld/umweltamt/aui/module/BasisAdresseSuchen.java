@@ -636,7 +636,7 @@ public class BasisAdresseSuchen extends AbstractModul {
 
                             if (GUIManager.getInstance().showQuestion(
                                     "Soll der/die Betreiber:in '" + betr
-                                    + "' wirklich gelöscht",
+                                    + "' wirklich gelöscht werden?",
                                     "Löschen bestätigen")) {
                                 if (BasisAdresseSuchen.this.inhaberModel
                                     .removeRow(row)) {

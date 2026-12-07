@@ -79,18 +79,18 @@ import java.awt.event.ActionListener;
 import java.awt.event.InputEvent;
 import java.awt.event.KeyEvent;
 import java.awt.event.MouseEvent;
-import java.text.DateFormat;
-import java.text.ParseException;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
-import java.util.Map;
+import java.text.DateFormat;
+import java.text.ParseException;
+import java.util.ArrayList;
+import java.util.Date;
 import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 import javax.swing.AbstractAction;
 import javax.swing.Action;
@@ -113,8 +113,8 @@ import de.bielefeld.umweltamt.aui.mappings.basis.Objektchrono;
 import de.bielefeld.umweltamt.aui.module.BasisObjektBearbeiten;
 import de.bielefeld.umweltamt.aui.utils.AuikLogger;
 import de.bielefeld.umweltamt.aui.utils.AuikUtils;
-import de.bielefeld.umweltamt.aui.utils.tablemodelbase.EditableListTableModel;
 import de.bielefeld.umweltamt.aui.utils.PDFExporter;
+import de.bielefeld.umweltamt.aui.utils.tablemodelbase.EditableListTableModel;
 
 /**
  * Das "Objekt-Chronologie"-Panel des Objekt-Bearbeiten-Moduls.
@@ -445,7 +445,7 @@ public class ChronoPanel extends ObjectPanel {
             return true;
         } else if (!gespeichert) {
             this.hauptModul.getFrame().changeStatus(
-                "Chronologie konnte nicht gespeichert",
+                "Chronologie konnte nicht gespeichert werden",
                 HauptFrame.ERROR_COLOR);
             return false;
         }
@@ -686,7 +686,7 @@ public class ChronoPanel extends ObjectPanel {
 				  public void actionPerformed(ActionEvent e) {
 
 					JFileChooser f = new JFileChooser();
-					f.setCurrentDirectory(new File("X:\\Orga\\360\\360-3\\360-3-3"));
+					f.setCurrentDirectory(new File("X:\\Orga\\360\\360-3\\360-3-3\\Alle\\Standorte"));
 			        f.setFileSelectionMode(JFileChooser.FILES_AND_DIRECTORIES);
 			        f.showOpenDialog(null);
 

@@ -1280,7 +1280,7 @@ public class BasisAdresseNeu extends AbstractModul {
 			}
 
 			else {
-				frame.changeStatus("Konnte Betreiber nicht", Color.RED);
+				frame.changeStatus("Konnte Betreiber nicht speichern!", Color.RED);
 				log.debug("Konnte nicht speichern");
 			}
 

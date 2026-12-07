@@ -119,8 +119,8 @@ import javax.swing.UIManager;
 import org.hibernate.HibernateException;
 
 import de.bielefeld.umweltamt.aui.gui.PasswordChangeDialog;
-import de.bielefeld.umweltamt.aui.module.common.editors.EinstellungenEditor;
 import de.bielefeld.umweltamt.aui.module.GebuehrenEditor;
+import de.bielefeld.umweltamt.aui.module.common.editors.EinstellungenEditor;
 import de.bielefeld.umweltamt.aui.utils.AuikLogger;
 import de.bielefeld.umweltamt.aui.utils.AuikUtils;
 import de.bielefeld.umweltamt.aui.utils.ComponentFactory;
@@ -726,7 +726,7 @@ public class HauptFrame extends JFrame {
                                     "<html><table valign='top'>"
                                     + "<tr><th align='left'>Version:</th><td>"
                                     + guiManager.getVersion() + "</td>"
-                                    + "<tr><th align='left'>"
+                                    + "<tr><th align='left'>Copyright:</th>"
                                     + "<td>2005 - 2011 Umweltamt Bielefeld</td></tr>"
                                     + "<tr><th align='left'>Projekthomepage:</th>"
 // TODO: Get the URL (and other stuff) from the Manifest
@@ -1133,16 +1133,9 @@ public class HauptFrame extends JFrame {
                                     BenutzerDatenDialog.this.close();
                                 } else {
                                     GUIManager.getInstance().showErrorMessage(
-                                        "Der eingegebene"
-                                        + " Kennung oder"
-                                        + " das Passwort war"
-                                        + " falsch (oder es"
-                                        + " ist aus anderen\n"
-                                        + "Gründen keine"
-                                        + " Verbindung mit der"
-                                        + " Datenbank möglich)"
-                                        + ", bitte versuchen"
-                                        + " Sie es erneut!",
+                                        "Die eingegebene Kennung oder das Passwort war falsch "
+                                        + "(oder es ist aus anderen Gründen keine Verbindung mit der Datenbank möglich),"
+                                        + " bitte versuchen Sie es erneut!",
                                         "Fehler");
                                     benutzerFeld.setEnabled(true);
                                     passwortFeld.setEnabled(true);

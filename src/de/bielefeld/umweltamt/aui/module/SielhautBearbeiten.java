@@ -154,10 +154,10 @@ import de.bielefeld.umweltamt.aui.SettingsManager;
 import de.bielefeld.umweltamt.aui.mappings.DatabaseConstants;
 import de.bielefeld.umweltamt.aui.mappings.DatabaseQuery;
 import de.bielefeld.umweltamt.aui.mappings.atl.Analyseposition;
+import de.bielefeld.umweltamt.aui.mappings.atl.Messstelle;
 import de.bielefeld.umweltamt.aui.mappings.atl.Parameter;
 import de.bielefeld.umweltamt.aui.mappings.atl.Probeart;
 import de.bielefeld.umweltamt.aui.mappings.atl.Probenahme;
-import de.bielefeld.umweltamt.aui.mappings.atl.Messstelle;
 import de.bielefeld.umweltamt.aui.mappings.atl.Sielhaut;
 import de.bielefeld.umweltamt.aui.mappings.basis.Inhaber;
 import de.bielefeld.umweltamt.aui.mappings.basis.Objekt;
@@ -173,12 +173,12 @@ import de.bielefeld.umweltamt.aui.utils.DoubleField;
 import de.bielefeld.umweltamt.aui.utils.FormHelper;
 import de.bielefeld.umweltamt.aui.utils.LimitedTextArea;
 import de.bielefeld.umweltamt.aui.utils.LimitedTextField;
+import de.bielefeld.umweltamt.aui.utils.PDFExporter;
 import de.bielefeld.umweltamt.aui.utils.RetractablePanel;
 import de.bielefeld.umweltamt.aui.utils.SwingWorkerVariant;
 import de.bielefeld.umweltamt.aui.utils.charts.APosDataItem;
 import de.bielefeld.umweltamt.aui.utils.charts.ChartDataSets;
 import de.bielefeld.umweltamt.aui.utils.charts.Charts;
-import de.bielefeld.umweltamt.aui.utils.PDFExporter;
 
 /**
  * Ein Modul zum Anzeigen und Bearbeiten von SielhautBearbeiten-Punkten.
@@ -491,7 +491,7 @@ public class SielhautBearbeiten extends ObjectModule {
 			if (spunkt != null) {
 				spunkt = Sielhaut.findById(spunkt.getId());
 
-				frame.changeStatus("Sielhaut-Messpunkt erfolgreich", HauptFrame.SUCCESS_COLOR);
+				frame.changeStatus("Sielhaut-Messpunkt erfolgreich gespeichert.", HauptFrame.SUCCESS_COLOR);
 				setSielhautPunkt(spunkt);
 			}
 		}
@@ -606,7 +606,7 @@ public class SielhautBearbeiten extends ObjectModule {
 			boolean doIt = false;
 			if (exportDatei.exists()) {
 				boolean answer = GUIManager.getInstance().showQuestion(
-						"Soll die vorhandene Datei " + exportDatei.getName() + " wirklich überschrieben",
+						"Soll die vorhandene Datei " + exportDatei.getName() + " wirklich überschrieben werden?",
 						"Datei bereits vorhanden!");
 				if (answer && exportDatei.canWrite()) {
 					doIt = true;
@@ -684,7 +684,7 @@ public class SielhautBearbeiten extends ObjectModule {
 							if (SielhautBearbeiten.this.probeModel.removeRow(row)) {
 								SielhautBearbeiten.this.frame.changeStatus("Probenahme gelöscht!",
 										HauptFrame.SUCCESS_COLOR);
-								log.debug("Probe " + probe.getKennummer() + " gelöscht!");
+								log.debug("Probe " + probe.getKennummer() + " wurde gelöscht!");
 							} else {
 								SielhautBearbeiten.this.frame.changeStatus("Konnte Probenahme nicht löschen!",
 										HauptFrame.ERROR_COLOR);
@@ -1707,7 +1707,7 @@ public class SielhautBearbeiten extends ObjectModule {
 				boolean doIt = false;
 				if (exportDatei.exists()) {
 					boolean answer = GUIManager.getInstance().showQuestion(
-							"Soll die vorhandene Datei " + exportDatei.getName() + " wirklich überschrieben",
+							"Soll die vorhandene Datei " + exportDatei.getName() + " wirklich überschrieben werden?",
 							"Datei bereits vorhanden!");
 					if (answer && exportDatei.canWrite()) {
 						doIt = true;
@@ -1720,7 +1720,7 @@ public class SielhautBearbeiten extends ObjectModule {
 					log.debug("Speichere nach '" + exportDatei.getName() + "' (Ext: '" + ext + "') in '"
 							+ exportDatei.getParent() + "' !");
 					if (AuikUtils.exportTableDataToCVS(this.exportTable, exportDatei)) {
-						GUIManager.getInstance().showInfoMessage("Speichern der CSV-Datei",
+						GUIManager.getInstance().showInfoMessage("Speichern der CSV-Datei erfolgreich!",
 								"Speichern erfolgreich");
 					} else {
 						log.debug("Beim Speichern der Datei '" + exportDatei + "' trat ein Fehler auf!");
@@ -1769,7 +1769,7 @@ public class SielhautBearbeiten extends ObjectModule {
 				try {
 					chartPanel.doSaveAs();
 				} catch (IOException e) {
-					log.debug("Konnte Datei nicht");
+					log.debug("Konnte Datei nicht speichern!");
 				}
 			} else if (tabbedPane.getSelectedIndex() == 1) {
 				saveTabelle();
@@ -2099,14 +2099,14 @@ public class SielhautBearbeiten extends ObjectModule {
 					String n32AusZeile = tmp[3];
 					spE32Feld.setText(e32AusZeile.substring(0, 7));
 					spN32Feld.setText(n32AusZeile.substring(0, 7));
-					this.frame.changeStatus("Rechts- und Hochwert", HauptFrame.SUCCESS_COLOR);
+					this.frame.changeStatus("Rechts- und Hochwert eingetragen", HauptFrame.SUCCESS_COLOR);
 				} else
 					if (tmp.length == 2) {
 						String e32AusZeile = tmp[0];
 						String n32AusZeile = tmp[1];
 						spE32Feld.setText(e32AusZeile.substring(0, 7));
 						spN32Feld.setText(n32AusZeile.substring(0, 7));
-						this.frame.changeStatus("Rechts- und Hochwert", HauptFrame.SUCCESS_COLOR);
+						this.frame.changeStatus("Rechts- und Hochwert eingetragen", HauptFrame.SUCCESS_COLOR);
 				}else
 				{
 					this.frame.changeStatus("Zwischenablage enthält keine verwertbaren Daten", HauptFrame.ERROR_COLOR);
