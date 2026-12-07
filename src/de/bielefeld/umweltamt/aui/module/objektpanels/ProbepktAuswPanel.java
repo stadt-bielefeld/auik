@@ -713,7 +713,7 @@ public class ProbepktAuswPanel extends JPanel {
                     if (AuikUtils.exportTableDataToCVS(this.exportTable,
                         exportDatei)) {
                         GUIManager.getInstance().showInfoMessage(
-                        		"Speichern der CSV-Datei erfolgreich!",
+                        	"Speichern der CSV-Datei erfolgreich!",
                             "Speichern erfolgreich");
                     } else {
                         log.debug("Beim Speichern der Datei '" + exportDatei

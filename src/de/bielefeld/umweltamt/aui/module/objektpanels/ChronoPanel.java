@@ -435,7 +435,7 @@ public class ChronoPanel extends ObjectPanel {
 
         if (!sachbear && gespeichert) {
             GUIManager.getInstance().showErrorMessage(
-                "Es muss ein Sachbearbeiter angegeben",
+                "Es muss ein:e Sachbearbeiter:in angegeben werden",
                 "Sachbearbeiter:in fehlt");
             return false;
         } else if (sachbear && gespeichert) {

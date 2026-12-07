@@ -609,7 +609,7 @@ public class BasisPanel extends ObjectPanel {
             getBeschreibungsArea().setEnabled(enabled);
         }
         else
-            log.debug("Objekt oder Sachbearbeiter null - Obejkt:" + this.hauptModul.getObjekt() + ", Sachbearbeiter: " + this.hauptModul.getObjekt().getSachbearbeiter());
+            log.debug("Objekt oder Sachbearbeiter:in null - Objekt:" + this.hauptModul.getObjekt() + ", Sachbearbeiter:in " + this.hauptModul.getObjekt().getSachbearbeiter());
     }
 
     @Override
