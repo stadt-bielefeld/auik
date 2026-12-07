@@ -10,3 +10,5 @@ bin
 .factorypath
 .#*
 \#*#
+/auik.properties
+/pom.xml
